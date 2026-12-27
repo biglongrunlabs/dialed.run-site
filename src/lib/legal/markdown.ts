@@ -1,5 +1,5 @@
 /**
- * Ported verbatim from the app repo (ddteeter/dialed.run,
+ * Ported verbatim from the app repo (biglongrunlabs/dialed.run,
  * src/modules/account/legal-markdown.ts) so both hosts read the legal
  * texts identically. Change it there first, then copy it here.
  *
