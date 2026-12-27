@@ -13,7 +13,7 @@ Until the first entry is merged, `/changelog`, its feed and its footer link don'
    npm run changelog:since -- 2026-09-01   # while there are no entries yet
    ```
 
-   It prints a `gh pr list --repo ddteeter/dialed.run --state merged --search "merged:>=YYYY-MM-DD"` command. Run it. A PR merged on the start date may already have an entry, so check the newest entries before drafting.
+   It prints a `gh pr list --repo biglongrunlabs/dialed.run --state merged --search "merged:>=YYYY-MM-DD"` command. Run it. A PR merged on the start date may already have an entry, so check the newest entries before drafting.
 
 2. **Keep only runner-visible changes.** Read each PR's "what a user sees" section and its demo. Leave out anything a runner can't see or do: refactors, tests, tooling, infrastructure, the Desk, docs.
 

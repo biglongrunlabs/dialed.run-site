@@ -195,7 +195,7 @@ Build these from the board. The rules below are the ones that are easy to miss.
 ## 8. Changelog: Claude drafts, the owner approves
 
 Add `docs/changelog-workflow.md` and a script or prompt for it. An agent:
-1. Lists app-repo PRs merged since the newest entry's date, with `gh pr list --repo ddteeter/dialed.run --state merged --search "merged:>=YYYY-MM-DD"`.
+1. Lists app-repo PRs merged since the newest entry's date, with `gh pr list --repo biglongrunlabs/dialed.run --state merged --search "merged:>=YYYY-MM-DD"`.
 2. Keeps only **runner-visible** changes, using each PR's "what a user sees" content and its demo.
 3. Drafts entries in the board's voice: say what the runner can do now, not what we built. Use the tags NEW, BETTER and FIXED, batch small fixes, and never mention internals, lanes, PR numbers or tooling.
 4. Opens a PR in this repo for the owner to approve.
