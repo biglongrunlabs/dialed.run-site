@@ -1,5 +1,5 @@
 /**
- * Ported verbatim from the app repo (ddteeter/dialed.run,
+ * Ported verbatim from the app repo (biglongrunlabs/dialed.run,
  * src/modules/account/licence-text.ts, design 151) so both hosts read
  * licence files identically. Change it there first, then copy it here.
  * Only the import of `OpenSourcePiece` differs: it lives in `./piece`.

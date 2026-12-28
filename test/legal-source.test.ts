@@ -50,7 +50,7 @@ describe("loadLegalDocs, from the app repo", () => {
     expect([...docs.keys()]).toEqual(["privacy"]);
     expect(fetchImpl).toHaveBeenCalledWith(legalSourceUrl(REF, "terms.md"));
     expect(legalSourceUrl(REF, "terms.md")).toBe(
-      `https://raw.githubusercontent.com/ddteeter/dialed.run/${REF}/docs/legal/terms.md`,
+      `https://raw.githubusercontent.com/biglongrunlabs/dialed.run/${REF}/docs/legal/terms.md`,
     );
   });
 

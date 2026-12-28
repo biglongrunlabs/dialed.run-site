@@ -17,5 +17,5 @@ export function newestEntryDate(
 export function mergedPrsCommand(since: string): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(since))
     throw new Error(`not a date: ${since}`);
-  return `gh pr list --repo ddteeter/dialed.run --state merged --search "merged:>=${since}" --limit 200 --json number,title,mergedAt,body,url`;
+  return `gh pr list --repo biglongrunlabs/dialed.run --state merged --search "merged:>=${since}" --limit 200 --json number,title,mergedAt,body,url`;
 }

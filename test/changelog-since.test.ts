@@ -21,7 +21,7 @@ describe("newestEntryDate", () => {
 describe("mergedPrsCommand", () => {
   it("lists app PRs merged on or after the date", () => {
     expect(mergedPrsCommand("2026-10-03")).toContain(
-      'gh pr list --repo ddteeter/dialed.run --state merged --search "merged:>=2026-10-03"',
+      'gh pr list --repo biglongrunlabs/dialed.run --state merged --search "merged:>=2026-10-03"',
     );
   });
 

@@ -38,7 +38,7 @@ const fixtures = import.meta.glob<string>("../../data/fixtures/legal/*.md", {
 });
 
 export function legalSourceUrl(ref: string, file: string): string {
-  return `https://raw.githubusercontent.com/ddteeter/dialed.run/${ref}/docs/legal/${file}`;
+  return `https://raw.githubusercontent.com/biglongrunlabs/dialed.run/${ref}/docs/legal/${file}`;
 }
 
 type Source = Pick<SiteEnv, "USE_FIXTURE_DATA" | "LEGAL_SOURCE_REF">;
