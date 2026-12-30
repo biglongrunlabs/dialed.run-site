@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -112,5 +113,21 @@ describe("SiteFooter", () => {
       `© ${String(new Date().getFullYear())} Big Long Run Labs LLC`,
     );
     expect(OPERATOR_LEGAL_NAME).toBe("Big Long Run Labs LLC");
+  });
+
+  it("shows the operator's logo beside its name, one file per theme", async () => {
+    const doc = parse(
+      await render(SiteFooter, { published: new Set(), hasChangelog: false }),
+    );
+    const picture = doc.querySelector("footer picture");
+    const img = picture?.querySelector("img");
+    const dark = picture?.querySelector("source");
+    expect(img?.getAttribute("alt")).toBe("Big Long Run Labs LLC logo");
+    expect(picture?.parentElement?.textContent).toContain(OPERATOR_LEGAL_NAME);
+    expect(dark?.getAttribute("media")).toBe("(prefers-color-scheme: dark)");
+    for (const file of [img?.getAttribute("src"), dark?.getAttribute("srcset")])
+      expect(
+        existsSync(new URL(`../public${String(file)}`, import.meta.url)),
+      ).toBe(true);
   });
 });
