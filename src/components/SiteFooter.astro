@@ -37,11 +37,27 @@ const links = [
         </li>
       ))}
     </ul>
-    <div class="flex flex-wrap gap-x-5 gap-y-2">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
       <p class="m-0 type-micro">Weather by Visual Crossing</p>
-      <p class="m-0 type-micro">
-        © {year} {OPERATOR_LEGAL_NAME}
-      </p>
+      <div class="flex items-center gap-x-3">
+        {/* The operator's logo doesn't spell its name, so the two stay together. */}
+        <picture class="flex">
+          <source
+            srcset="/big-long-run-labs-on-dark.svg"
+            media="(prefers-color-scheme: dark)"
+          />
+          <img
+            src="/big-long-run-labs-on-light.svg"
+            alt={`${OPERATOR_LEGAL_NAME} logo`}
+            width="47"
+            height="48"
+            class="h-12 w-auto"
+          />
+        </picture>
+        <p class="m-0 type-micro">
+          © {year} {OPERATOR_LEGAL_NAME}
+        </p>
+      </div>
     </div>
   </div>
 </footer>
