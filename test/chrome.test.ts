@@ -75,7 +75,7 @@ describe("SiteFooter", () => {
           hasChangelog,
         }),
       ),
-      "a",
+      "ul a",
     );
 
   it("leaves out every unpublished legal text", async () => {
@@ -115,15 +115,18 @@ describe("SiteFooter", () => {
     expect(OPERATOR_LEGAL_NAME).toBe("Big Long Run Labs LLC");
   });
 
-  it("shows the operator's logo beside its name, one file per theme", async () => {
+  it("links the operator's logo to its site, beside its name, one file per theme", async () => {
     const doc = parse(
       await render(SiteFooter, { published: new Set(), hasChangelog: false }),
     );
     const picture = doc.querySelector("footer picture");
     const img = picture?.querySelector("img");
     const dark = picture?.querySelector("source");
-    expect(img?.getAttribute("alt")).toBe("Big Long Run Labs LLC logo");
-    expect(picture?.parentElement?.textContent).toContain(OPERATOR_LEGAL_NAME);
+    const link = picture?.closest("a");
+    // The image is all the link holds, so its alt text names the link.
+    expect(img?.getAttribute("alt")).toBe("Big Long Run Labs LLC");
+    expect(link?.getAttribute("href")).toBe("https://biglongrunlabs.com");
+    expect(link?.parentElement?.textContent).toContain(OPERATOR_LEGAL_NAME);
     expect(dark?.getAttribute("media")).toBe("(prefers-color-scheme: dark)");
     for (const file of [img?.getAttribute("src"), dark?.getAttribute("srcset")])
       expect(
