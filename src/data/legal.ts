@@ -15,6 +15,9 @@ export type { LegalSlug };
  */
 export const OPERATOR_LEGAL_NAME = "Big Long Run Labs LLC";
 
+/** The operator's own website, which its logo in the footer links to. */
+export const OPERATOR_URL = "https://biglongrunlabs.com";
+
 export const LEGAL_PAGES: readonly {
   slug: LegalSlug;
   label: string;

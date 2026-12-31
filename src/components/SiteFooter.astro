@@ -1,5 +1,10 @@
 ---
-import { LEGAL_PAGES, OPERATOR_LEGAL_NAME, type LegalSlug } from "@/data/legal";
+import {
+  LEGAL_PAGES,
+  OPERATOR_LEGAL_NAME,
+  OPERATOR_URL,
+  type LegalSlug,
+} from "@/data/legal";
 import { paths } from "@/config/urls";
 
 interface Props {
@@ -41,19 +46,21 @@ const links = [
       <p class="m-0 type-micro">Weather by Visual Crossing</p>
       <div class="flex items-center gap-x-3">
         {/* The operator's logo doesn't spell its name, so the two stay together. */}
-        <picture class="flex">
-          <source
-            srcset="/big-long-run-labs-on-dark.svg"
-            media="(prefers-color-scheme: dark)"
-          />
-          <img
-            src="/big-long-run-labs-on-light.svg"
-            alt={`${OPERATOR_LEGAL_NAME} logo`}
-            width="47"
-            height="48"
-            class="h-12 w-auto"
-          />
-        </picture>
+        <a href={OPERATOR_URL} class="flex">
+          <picture class="contents">
+            <source
+              srcset="/big-long-run-labs-on-dark.svg"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="/big-long-run-labs-on-light.svg"
+              alt={OPERATOR_LEGAL_NAME}
+              width="47"
+              height="48"
+              class="h-12 w-auto"
+            />
+          </picture>
+        </a>
         <p class="m-0 type-micro">
           © {year} {OPERATOR_LEGAL_NAME}
         </p>
